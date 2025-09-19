@@ -1,0 +1,1175 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Karla Hidalgo - Portfolio Profesional</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700&family=Playfair+Display:wght@400;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --primary-dark:#F0F8FF;
+      --primary-medium:#F0F8FF ;
+      --primary-light: #7986cb;
+      --accent: #fdbb2d;
+      --accent-dark: #b21f1f;
+      --security-color: #2e7d32;
+      --security-light: #4caf50;
+      --text-dark: #333333;
+      --text-medium: #555555;
+      --text-light: #777777;
+      --background: #f8f9fa;
+      --white: #ffffff;
+      --gray-light: #f0f0f0;
+      --transition: all 0.3s ease;
+      --shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+      --shadow-hover: 0 15px 40px rgba(0, 0, 0, 0.15);
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Montserrat', sans-serif;
+      background: var(--background);
+      color: var(--text-dark);
+      line-height: 1.6;
+      overflow-x: hidden;
+          border-radius: 10px;
+  max-width: 1200px;
+  margin: 90px auto;
+    }
+
+    h1, h2, h3, h4 {
+      font-family: 'Playfair Display', serif;
+      font-weight: 700;
+    }
+
+    .container {
+      width: 90%;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    /* Header con efecto parallax */
+    header {
+      background: linear-gradient(135deg, var(--primary-dark), var(--accent-dark), var(--accent));
+      color: var(--white);
+      text-align: center;
+      padding: 4rem 0 3rem;
+      position: relative;
+      overflow: hidden;
+      box-shadow: var(--shadow);
+    }
+
+    header::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 320'%3E%3Cpath fill='%23ffffff' fill-opacity='0.1' d='M0,96L48,112C96,128,192,160,288,186.7C384,213,480,235,576,213.3C672,192,768,128,864,128C960,128,1056,192,1152,213.3C1248,235,1344,213,1392,202.7L1440,192L1440,320L1392,320C1344,320,1248,320,1152,320C1056,320,960,320,864,320C768,320,672,320,576,320C480,320,384,320,288,320C192,320,96,320,48,320L0,320Z'%3E%3C/path%3E%3C/svg%3E");
+      background-size: cover;
+      background-position: center;
+    }
+
+    .profile-img-container {
+      position: relative;
+      display: inline-block;
+      margin-bottom: 1.5rem;
+      z-index: 2;
+    }
+
+    .profile-img {
+      width: 200px;
+      height: 200px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 5px solid rgba(255, 255, 255, 0.3);
+      box-shadow: 0 8px 30px rgba(0, 0, 0, 0.2);
+      transition: var(--transition);
+    }
+
+    .profile-img-container:hover .profile-img {
+      transform: scale(1.03);
+      border-color: rgba(255, 255, 255, 0.5);
+    }
+
+    .header-content {
+      position: relative;
+      z-index: 2;
+    }
+
+    .header-content h1 {
+      font-size: 3rem;
+      margin-bottom: 0.5rem;
+      letter-spacing: 1px;
+    }
+
+    .header-content p {
+      font-size: 1.3rem;
+      opacity: 0.9;
+      margin-bottom: 1.5rem;
+    }
+
+    .typed-text {
+      color: var(--accent);
+      font-weight: 600;
+    }
+
+    .scroll-down {
+      position: absolute;
+      bottom: 20px;
+      left: 50%;
+      transform: translateX(-50%);
+      color: var(--white);
+      font-size: 2rem;
+      animation: bounce 2s infinite;
+      z-index: 2;
+    }
+
+    @keyframes bounce {
+      0%, 20%, 50%, 80%, 100% {transform: translateY(0) translateX(-50%);}
+      40% {transform: translateY(-20px) translateX(-50%);}
+      60% {transform: translateY(-10px) translateX(-50%);}
+    }
+
+    /* Secciones generales */
+    section {
+      padding: 5rem 0;
+    }
+
+    .section-title {
+      text-align: center;
+      margin-bottom: 3rem;
+      color: var(--primary-dark);
+      font-size: 2.5rem;
+      position: relative;
+      padding-bottom: 1rem;
+    }
+
+    .section-title::after {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 80px;
+      height: 4px;
+      background: linear-gradient(to right, var(--primary-dark), var(--accent));
+      border-radius: 2px;
+    }
+
+    /* Sobre mí */
+    .about {
+      background: var(--white);
+      margin-bottom: 2rem;
+      padding: 3rem;
+      border-radius: 15px;
+      box-shadow: var(--shadow);
+      transition: var(--transition);
+    }
+
+    .about:hover {
+      box-shadow: var(--shadow-hover);
+    }
+
+    .about p {
+      margin-bottom: 1.5rem;
+      font-size: 1.1rem;
+      line-height: 1.8;
+      color: var(--text-medium);
+    }
+
+    .ai-analysis {
+      background: linear-gradient(to right, var(--primary-light), var(--primary-medium));
+      color: var(--white);
+      padding: 2rem;
+      border-radius: 10px;
+      margin-top: 2.5rem;
+      position: relative;
+      overflow: hidden;
+      box-shadow: var(--shadow);
+    }
+
+    .ai-analysis::before {
+      content: '\f1c0';
+      font-family: 'Font Awesome 5 Free';
+      font-weight: 900;
+      position: absolute;
+      top: -15px;
+      right: 15px;
+      font-size: 6rem;
+      opacity: 0.1;
+      z-index: 0;
+    }
+
+    .ai-analysis h3 {
+      font-size: 1.5rem;
+      margin-bottom: 1.2rem;
+      position: relative;
+      z-index: 1;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .ai-analysis p {
+      margin-bottom: 0;
+      position: relative;
+      z-index: 1;
+      font-size: 1.15rem;
+      line-height: 1.7;
+      font-weight: 500;
+    }
+
+    /* Habilidades */
+    .skills {
+      background: var(--white);
+      margin-bottom: 2rem;
+      padding: 3rem;
+      border-radius: 15px;
+      box-shadow: var(--shadow);
+      transition: var(--transition);
+    }
+
+    .skills:hover {
+      box-shadow: var(--shadow-hover);
+    }
+
+    .skills-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+      gap: 1.5rem;
+      margin-top: 1.5rem;
+    }
+
+    .skill-category {
+      background: var(--gray-light);
+      padding: 1.5rem;
+      border-radius: 10px;
+      transition: var(--transition);
+    }
+
+    .skill-category:hover {
+      transform: translateY(-5px);
+      box-shadow: var(--shadow);
+    }
+
+    .skill-category h3 {
+      color: var(--primary-dark);
+      margin-bottom: 1rem;
+      font-size: 1.3rem;
+    }
+
+    .skill-item {
+      margin-bottom: 1rem;
+    }
+
+    .skill-name {
+      display: flex;
+      justify-content: space-between;
+      margin-bottom: 0.5rem;
+    }
+
+    .skill-bar {
+      height: 8px;
+      background: #e0e0e0;
+      border-radius: 4px;
+      overflow: hidden;
+    }
+
+    .skill-progress {
+      height: 100%;
+      background: linear-gradient(to right, var(--primary-medium), var(--accent));
+      border-radius: 4px;
+      position: relative;
+      transition: width 1.5s ease;
+    }
+
+    /* Seguridad */
+    .security {
+      background: var(--white);
+      margin-bottom: 2rem;
+      padding: 3rem;
+      border-radius: 15px;
+      box-shadow: var(--shadow);
+      transition: var(--transition);
+    }
+
+    .security:hover {
+      box-shadow: var(--shadow-hover);
+    }
+
+    .security-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+      gap: 2rem;
+      margin-top: 1.5rem;
+    }
+
+    .security-item {
+      background: linear-gradient(to bottom, var(--security-color), var(--security-light));
+      color: var(--white);
+      padding: 2rem;
+      border-radius: 10px;
+      text-align: center;
+      transition: var(--transition);
+    }
+
+    .security-item:hover {
+      transform: translateY(-5px);
+      box-shadow: var(--shadow-hover);
+    }
+
+    .security-icon {
+      font-size: 2.5rem;
+      margin-bottom: 1rem;
+    }
+
+    .security-item h3 {
+      font-size: 1.3rem;
+      margin-bottom: 0.8rem;
+    }
+
+    .security-item p {
+      opacity: 0.9;
+      line-height: 1.6;
+    }
+
+    /* Portfolio */
+    .portfolio {
+      background: var(--white);
+      margin-bottom: 2rem;
+      padding: 3rem;
+      border-radius: 15px;
+      box-shadow: var(--shadow);
+      transition: var(--transition);
+    }
+
+    .portfolio:hover {
+      box-shadow: var(--shadow-hover);
+    }
+
+    .portfolio-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+      gap: 2rem;
+    }
+
+    .portfolio-item {
+      border-radius: 10px;
+      overflow: hidden;
+      box-shadow: var(--shadow);
+      transition: var(--transition);
+      position: relative;
+    }
+
+    .portfolio-item:hover {
+      transform: translateY(-10px);
+      box-shadow: var(--shadow-hover);
+    }
+
+    .portfolio-img {
+      width: 100%;
+      height: 220px;
+      object-fit: cover;
+      display: block;
+      transition: var(--transition);
+    }
+
+    .portfolio-item:hover .portfolio-img {
+      transform: scale(1.1);
+    }
+
+    .portfolio-overlay {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background: linear-gradient(to top, rgba(26, 42, 108, 0.9), transparent);
+      padding: 1.5rem;
+      color: var(--white);
+      transform: translateY(100%);
+      transition: var(--transition);
+    }
+
+    .portfolio-item:hover .portfolio-overlay {
+      transform: translateY(0);
+    }
+
+    .portfolio-title {
+      font-size: 1.2rem;
+      margin-bottom: 0.5rem;
+    }
+
+    .portfolio-desc {
+      font-size: 0.9rem;
+      opacity: 0.9;
+    }
+
+    /* Redes sociales */
+    .social {
+      background: var(--white);
+      text-align: center;
+      padding: 3rem;
+      border-radius: 15px;
+      box-shadow: var(--shadow);
+      transition: var(--transition);
+    }
+
+    .social:hover {
+      box-shadow: var(--shadow-hover);
+    }
+
+    .social-icons {
+      display: flex;
+      justify-content: center;
+      gap: 2rem;
+      margin-top: 2rem;
+    }
+
+    .social-icon {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 80px;
+      height: 80px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--primary-dark), var(--accent-dark));
+      color: var(--white);
+      font-size: 2rem;
+      text-decoration: none;
+      transition: var(--transition);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .social-icon::before {
+      content: '';
+      position: absolute;
+      top: -50%;
+      left: -50%;
+      width: 200%;
+      height: 200%;
+      background: linear-gradient(to bottom right, rgba(255, 255, 255, 0.3), rgba(255, 255, 255, 0));
+      transform: rotate(45deg);
+      transition: var(--transition);
+    }
+
+    .social-icon:hover {
+      transform: translateY(-5px) scale(1.05);
+      box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+    }
+
+    .social-icon:hover::before {
+      transform: rotate(45deg) translate(10%, 10%);
+    }
+
+    /* Visitas */
+    .visits {
+      background: linear-gradient(135deg, var(--primary-dark), var(--accent-dark));
+      color: var(--white);
+      text-align: center;
+      padding: 3rem 2rem;
+      border-radius: 15px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .visits::before {
+      content: '\f1c0';
+      font-family: 'Font Awesome 5 Free';
+      font-weight: 900;
+      position: absolute;
+      top: -30px;
+      right: -30px;
+      font-size: 15rem;
+      opacity: 0.05;
+      z-index: 0;
+    }
+
+    .visits h2 {
+      color: var(--white);
+      position: relative;
+      z-index: 1;
+    }
+
+    .counter {
+      font-size: 3.5rem;
+      font-weight: bold;
+      margin: 1.5rem 0;
+      position: relative;
+      z-index: 1;
+      background: linear-gradient(to right, var(--accent), var(--white));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .counter-label {
+      font-size: 1rem;
+      opacity: 0.8;
+      margin-top: -1rem;
+      margin-bottom: 1.5rem;
+      position: relative;
+      z-index: 1;
+    }
+
+    /* Footer */
+    footer {
+      background: var(--primary-dark);
+      color: var(--white);
+      text-align: center;
+      padding: 3rem 0;
+      margin-top: 3rem;
+      position: relative;
+    }
+
+    footer::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 5px;
+      background: linear-gradient(to right, var(--primary-dark), var(--accent));
+    }
+
+    .back-to-top {
+      position: fixed;
+      bottom: 30px;
+      right: 30px;
+      width: 50px;
+      height: 50px;
+      background: linear-gradient(135deg, var(--primary-dark), var(--accent-dark));
+      color: var(--white);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.5rem;
+      text-decoration: none;
+      box-shadow: var(--shadow);
+      opacity: 0;
+      visibility: hidden;
+      transition: var(--transition);
+      z-index: 1000;
+    }
+
+    .back-to-top.active {
+      opacity: 1;
+      visibility: visible;
+    }
+
+    .back-to-top:hover {
+      transform: translateY(-5px);
+      box-shadow: var(--shadow-hover);
+    }
+
+    /* Responsive */
+    @media (max-width: 768px) {
+      .header-content h1 {
+        font-size: 2.2rem;
+      }
+      
+      .header-content p {
+        font-size: 1.1rem;
+      }
+      
+      .section-title {
+        font-size: 2rem;
+      }
+      
+      .about, .skills, .security, .portfolio, .social {
+        padding: 2rem;
+      }
+      
+      .skills-grid, .security-grid, .portfolio-grid {
+        grid-template-columns: 1fr;
+      }
+      
+      .social-icons {
+        flex-direction: column;
+        align-items: center;
+      }
+      
+      .counter {
+        font-size: 2.5rem;
+      }
+    }
+ .ai-analysis {
+    color: black; /* Esto hará que el texto dentro del div sea negro */
+  }
+   /* Sección completa */
+  .security {
+    color:black; /* Negro intenso */
+  }
+
+  /* Títulos */
+  .security .section-title,
+  .security h3 {
+    color: var(--accent-dark); /* Negro fuerte para títulos */
+  }
+
+  /* Párrafos */
+  .security p {
+    color:black; /* Negro para el texto */
+  }
+.portfolio-img {
+  width: auto;     /* mantiene el ancho natural */
+  height: auto;    /* mantiene la altura natural */
+  max-width: 100%; /* opcional: evita que se salga del contenedor */
+  display: block;  /* elimina el pequeño espacio debajo de la imagen */
+}
+
+
+/* Reset básico */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* Navbar general */
+.navbar {
+    width: 100%;
+    background-color: #1a1a1a;
+    color: #fff;
+    font-family: Arial, sans-serif;
+    position: fixed;
+    top: 0;
+    left: 0;
+    z-index: 1000;
+    padding: 0; /* Eliminamos padding extra para que lo maneje nav-container */
+}
+
+/* Contenedor centrado y redondeado */
+.nav-container {
+    
+     border-radius: 0px;
+    max-width: 0px;          /* Ancho máximo actualizado */
+  margin:20px auto;
+ 
+    
+
+}
+
+.logo {
+    font-size: 1.5rem;
+    font-weight: bold;
+    text-decoration: none;
+    color: #fff;
+}
+
+.nav-menu {
+    list-style: none;
+    display: flex;
+    gap: 1.5rem;
+}
+
+.nav-item {
+    position: relative;
+}
+
+.nav-link {
+    text-decoration: none;
+    color: #fff;
+    font-size: 1rem;
+    transition: color 0.3s ease;
+}
+
+.nav-link:hover {
+    color: #f39c12;
+}
+
+/* Dropdown */
+.dropdown {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    background-color: #2c2c2c;
+    list-style: none;
+    padding: 0.5rem 0;
+    min-width: 180px;
+    display: none;
+    flex-direction: column;
+}
+
+.dropdown li a {
+    padding: 0.5rem 1rem;
+    display: block;
+    color: #fff;
+    text-decoration: none;
+}
+
+.dropdown li a:hover {
+    background-color: #f39c12;
+   
+}
+
+.nav-item:hover .dropdown {
+    display: flex;
+}
+
+/* Menu toggle para móvil */
+.menu-toggle {
+    display: none;
+    font-size: 1.8rem;
+    cursor: pointer;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .menu-toggle {
+        display: block;
+    }
+
+    .nav-menu {
+        position: absolute;
+        top: 100%;
+        left: 0;
+        width: 100%;
+    background-color: rosybrown;
+        flex-direction: column;
+        align-items: center;
+        max-height: 0;
+        overflow: hidden;
+        transition: max-height 0.3s ease;
+    }
+
+    .nav-menu.active {
+        max-height: 500px;
+    }
+
+    .nav-item {
+        width: 100%;
+        text-align: center;
+    }
+
+    .dropdown {
+        position: static;
+        display: none;
+        width: 100%;
+    }
+
+    .nav-item.active .dropdown {
+        display: flex;
+    }
+}
+
+/* Icono del menú móvil */
+.menu-toggle {
+    display: none;
+    font-size: 2.5rem;  /* Tamaño más grande */
+    cursor: pointer;
+    color: #fff;
+}
+
+/* Links del menú */
+.nav-link,
+.nav-item a {
+    font-size: 1.3rem;  /* Tamaño mediano-grande para los links */
+    color:#F0F8FF;
+    text-decoration: none;
+    transition: color 0.3s ease;
+}
+
+.nav-link:hover,
+.nav-item a:hover {
+    color: #f39c12;
+}
+ 
+.header-content {
+ background-color:aquamarine;
+  color: #ffffff; /* texto blanco */
+  padding: 100px 20px; /* más espacio arriba y abajo */
+  text-align: center;
+  font-family: Arial, sans-serif;
+}
+
+/* Titulos grandes */
+.header-content h1 {
+  color: #1a1a1a;
+  font-size: 60px;
+  margin-bottom: 20px;
+}
+
+.header-content p {
+  font-size: 24px;
+  margin-bottom: 40px;
+  color: #1a1a1a;
+}
+
+/* Botón grande y colorido */
+.btn-grande {
+  font-size: 24px; /* texto grande */
+  font-weight: bold;
+  padding: 25px 70px; /* ancho y alto grande */
+  color:black;
+  background: linear-gradient(90deg, #ff6a00, #ee0979); /* gradiente llamativo */
+  border: none;
+  border-radius: 15px;
+  cursor: pointer;
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+
+/* Efecto al pasar el mouse */
+.btn-grande:hover {
+  transform: scale(1.05); /* crece un poco */
+  box-shadow: antiquewhite;
+}
+
+
+
+.navbar {
+    background-color: #e0f7fa; /* celeste claro */
+    padding: 20px;
+    text-align: center; /* centra el contenido */
+}
+
+.logo {
+    color: #007acc; /* azul para destacar */
+    font-size: 32px; /* grande para llamar la atención */
+    font-weight: bold;
+    text-decoration: none;
+}
+
+.profile-img {
+    width: 200px; /* ajusta el tamaño horizontal */
+    height: auto; /* mantiene proporción de la imagen */
+    border-radius: 10px; /* opcional: bordes redondeados */
+    display: block; /* para centrar si quieres */
+    margin: 20px auto; /* centra la imagen horizontalmente */
+}
+
+
+
+  </style>
+
+
+<body>
+  <header>
+    
+
+
+    <div class="container" style="background-color: #f0f0f0; padding: 20px;">
+      <div class="profile-img-container">
+        <img src="Foto1.jpg" alt="Karla Hidalgo" class="profile-img">
+      </div>
+    
+<div class="header-content">
+ <h2 style="color: black;">Visita el sitio web oficial de Karla Hidalgo.  </h2>
+<p style="font-size: 18px; color: black;">
+  <span class="typed-text" id="typed-text"></span>
+  Nuestro compromiso es estar presentes en cada barrio, controlando, gestionando y acompañando cada avance en la población y la sociedad.
+</p>
+
+
+  <!-- Botón grande y colorido -->
+  <button class="btn-grande" onclick="location.href='capacitacion.html'">
+    Aprende nuevas capacitaciones gratis
+  </button>
+</div>
+      
+    </div>
+    <a href="#about" class="scroll-down">
+      <i class="fas fa-chevron-down"></i>
+    </a>
+  </header>
+  
+  <!-- Sobre mí -->
+  <section id="about" class="about container">
+  <h2 class="section-title" style="color: black;">Sobre Mí</h2>
+
+    <p>Karla Hidalgo es una profesional comprometida con el desarrollo de su comunidad. Con amplia trayectoria en el servicio público, se caracteriza por la transparencia, la inclusión y el desarrollo sostenible.</p>
+    <p>Su objetivo es inspirar, acompañar y potenciar proyectos que generen un impacto positivo en la sociedad, utilizando herramientas innovadoras y enfoques colaborativos para lograr cambios significativos.</p>
+    
+    <div class="ai-analysis">
+      <h3><i class="fas fa-robot"></i>Les presento a Karla Agustina Hidalgo, </h3>
+      <p> una líder con un enfoque transformacional y una capacidad excepcional para conectar con diversas audiencias. 
+     </p>
+     <p>
+         Su compromiso con el desarrollo comunitario sostenible refleja las tendencias globales en impacto social y gestión estratégica.
+     </p>
+    </div>
+  </section>
+
+  <!-- Habilidades -->
+  <section class="skills container">
+    <h2 class="section-title">Habilidades</h2>
+    <div class="skills-grid">
+      <div class="skill-category">
+        <h3>Liderazgo & Comunicación</h3>
+        <div class="skill-item">
+          <div class="skill-name">
+            <span>Liderazgo</span>
+            <span>100%</span>
+          </div>
+          <div class="skill-bar">
+            <div class="skill-progress" data-width="100%"></div>
+          </div>
+        </div>
+        <div class="skill-item">
+          <div class="skill-name">
+            <span>Comunicación</span>
+            <span>100%</span>
+          </div>
+          <div class="skill-bar">
+            <div class="skill-progress" data-width="100%"></div>
+          </div>
+        </div>
+        <div class="skill-item">
+          <div class="skill-name">
+            <span>Trabajo en equipo</span>
+            <span>100%</span>
+          </div>
+          <div class="skill-bar">
+            <div class="skill-progress" data-width="100%"></div>
+          </div>
+        </div>
+      </div>
+      
+      <div class="skill-category">
+        <h3>Gestión & Estrategia</h3>
+        <div class="skill-item">
+          <div class="skill-name">
+            <span>Gestión de proyectos</span>
+            <span>100%</span>
+          </div>
+          <div class="skill-bar">
+            <div class="skill-progress" data-width="100%"></div>
+          </div>
+        </div>
+        <div class="skill-item">
+          <div class="skill-name">
+            <span>Resolución de problemas</span>
+            <span>100%</span>
+          </div>
+          <div class="skill-bar">
+            <div class="skill-progress" data-width="100%"></div>
+          </div>
+        </div>
+        <div class="skill-item">
+          <div class="skill-name">
+            <span>Planificación estratégica</span>
+            <span>95%</span>
+          </div>
+          <div class="skill-bar">
+            <div class="skill-progress" data-width="95%"></div>
+          </div>
+        </div>
+      </div>
+      
+      <div class="skill-category">
+        <h3>Tecnología & Innovación</h3>
+        <div class="skill-item">
+          <div class="skill-name">
+            <span>Seguridad digital</span>
+            <span>90%</span>
+          </div>
+          <div class="skill-bar">
+            <div class="skill-progress" data-width="90%"></div>
+          </div>
+        </div>
+        <div class="skill-item">
+          <div class="skill-name">
+            <span>Herramientas tecnológicas</span>
+            <span>85%</span>
+          </div>
+          <div class="skill-bar">
+            <div class="skill-progress" data-width="85%"></div>
+          </div>
+        </div>
+        <div class="skill-item">
+          <div class="skill-name">
+            <span>Innovación social</span>
+            <span>100%</span>
+          </div>
+          <div class="skill-bar">
+            <div class="skill-progress" data-width="100%"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Seguridad -->
+  <section class="security container">
+    <h2 class="section-title">Mejoras de Seguridad</h2>
+    <div class="security-grid">
+      <div class="security-item">
+        <div class="security-icon">
+          <i class="fas fa-shield-alt"></i>
+        </div>
+        <h3>Protección de Datos</h3>
+        <p>Nos comprometemos con la protección integral a la sociedad, garantizando en todo momento la privacidad y confidencialidad
+           de su información personal. 
+        </p>
+           <p> Brindamos un trato digno, honesto y transparente, asegurando una experiencia segura y confiable. 
+          No mandar cosas foto o video intimas porque seran reportado desde una denuncia a la policia cibercrimen </p>
+        
+      </div>
+      
+      <div class="security-item">
+        <div class="security-icon">
+          <i class="fas fa-lock"></i>
+        </div>
+        <h3> Protección al Usuario </h3>
+        <p> Garantizamos una navegación segura en nuestro sitio web gracias a sólidas medidas de seguridad, protegiendo a todos los usuarios que ingresan a través de la URL de nuestra página, incluso desde plataformas como Instagram, para consultar nuestras decoraciones, productos o servicios.
+
+
+  </p>
+      </div>
+      
+      <div class="security-item">
+        <div class="security-icon">
+          <i class="fas fa-user-shield"></i>
+        </div>
+        <h3> Proteccion a la pagina web </h3>
+        <p> La protección de los creadores de páginas web se encuentra amparada por el régimen de derecho de autor establecido en la Ley N.º 11.723 y complementado por la Ley N.º 25.856, en el marco de la legislación argentina sobre propiedad intelectual.  </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Portfolio visual -->
+  <section class="portfolio container">
+    <h2 class="section-title">Proyectos Destacados</h2>
+    <div class="portfolio-grid">
+      <div class="portfolio-item">
+        <img src="foto 2.jpg" alt="Proyecto 1" class="portfolio-img">
+        <div class="portfolio-overlay">
+       
+        </div>
+      </div>
+      <div class="portfolio-item">
+        <img src="foto3.jpg" alt="Proyecto 2" class="portfolio-img">
+        <div class="portfolio-overlay">
+        
+        </div>
+      </div>
+      <div class="portfolio-item">
+        <img src="foto4.jpg" alt="Proyecto 3" class="portfolio-img">
+        <div class="portfolio-overlay">
+        
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Redes sociales -->
+  <section class="social container">
+    <h2 class="section-title">Conectemos en Redes</h2>
+    <p>Sígueme para estar al tanto de mis proyectos e iniciativas comunitarias</p>
+    <div class="social-icons">
+      <a href="https://www.instagram.com/kaarlahidalgo/#" target="_blank" class="social-icon">
+        <i class="fab fa-instagram"></i>
+      </a>
+      <a href="https://www.facebook.com/KarlaAgustinaHidalgo" target="_blank" class="social-icon">
+        <i class="fab fa-facebook-f"></i>
+      </a>
+    
+    </div>
+  </section>
+
+  <!-- Visitas -->
+  <section class="visits container">
+    <h2>Visitas a esta página</h2>
+    <div class="counter" id="visit-counter">0</div>
+    <p class="counter-label">Personas interesadas en mi trabajo</p>
+    <p>¡Gracias por tu interés!</p>
+  </section>
+
+  <footer>
+    <div class="container">
+      <p> 2025 Todos los derechos reservados</p>
+     
+    </div>
+  </footer>
+
+  <a href="#" class="back-to-top" id="backToTop">
+    <i class="fas fa-arrow-up"></i>
+  </a>
+ 
+  <script>
+    // Contador de visitas
+    function updateCounter() {
+      let count = localStorage.getItem('pageVisits');
+      if (count === null) count = 0; 
+      else count = parseInt(count);
+      
+      count++;
+      localStorage.setItem('pageVisits', count);
+      document.getElementById('visit-counter').textContent = count;
+    }
+
+    // Texto typing effect
+    const typedTextSpan = document.getElementById("typed-text");
+    const textArray = ["Gestora Pública", "Líder Comunitaria", "Agente de Cambio", "Innovadora Social"];
+    const typingDelay = 100;
+    const erasingDelay = 80;
+    const newTextDelay = 1500;
+    let textArrayIndex = 0;
+    let charIndex = 0;
+
+    function type() {
+      if (charIndex < textArray[textArrayIndex].length) {
+        typedTextSpan.textContent += textArray[textArrayIndex].charAt(charIndex);
+        charIndex++;
+        setTimeout(type, typingDelay);
+      } else {
+        setTimeout(erase, newTextDelay);
+      }
+    }
+
+    function erase() {
+      if (charIndex > 0) {
+        typedTextSpan.textContent = textArray[textArrayIndex].substring(0, charIndex-1);
+        charIndex--;
+        setTimeout(erase, erasingDelay);
+      } else {
+        textArrayIndex++;
+        if(textArrayIndex>=textArray.length) textArrayIndex=0;
+        setTimeout(type, typingDelay + 100);
+      }
+    }
+
+    // Animación de barras de habilidades
+    function animateSkills() {
+      const skillBars = document.querySelectorAll('.skill-progress');
+      skillBars.forEach(bar => {
+        const width = bar.getAttribute('data-width');
+        bar.style.width = width;
+      });
+    }
+
+    // Botón volver arriba
+    const backToTopButton = document.getElementById('backToTop');
+    
+    window.addEventListener('scroll', () => {
+      if (window.pageYOffset > 300) {
+        backToTopButton.classList.add('active');
+      } else {
+        backToTopButton.classList.remove('active');
+      }
+    });
+    
+    backToTopButton.addEventListener('click', (e) => {
+      e.preventDefault();
+      window.scrollTo({top: 0, behavior: 'smooth'});
+    });
+
+    // Inicializar cuando el DOM esté listo
+    document.addEventListener('DOMContentLoaded', function() {
+      updateCounter();
+      setTimeout(type, 1000);
+      animateSkills();
+    });
+
+
+  </script>
+</body>
+</html>
